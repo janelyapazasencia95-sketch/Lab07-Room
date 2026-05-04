@@ -1,7 +1,14 @@
+<<<<<<< HEAD
 plugins {
     id("com.android.application") version "8.4.1" apply false
     id("org.jetbrains.kotlin.android") version "1.9.24" apply false
 
     // 👇 AQUÍ ESTÁ LA CLAVE DEL ERROR
     id("com.google.devtools.ksp") version "1.9.24-1.0.20" apply false
+=======
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+plugins {
+    alias(libs.plugins.android.application) apply false
+    alias(libs.plugins.kotlin.compose) apply false
+>>>>>>> 9715c6ddecaf9660714f50ba64af9cd4bd55eea9
 }

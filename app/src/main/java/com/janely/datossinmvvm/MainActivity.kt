@@ -3,45 +3,43 @@ package com.janely.datossinmvvm
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.janely.datossinmvvm.ui.theme.DatosSinMVVMTheme
+import androidx.room.Room
+import com.janely.datossinmvvm.data.User
+import com.janely.datossinmvvm.data.database.UserDatabase
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            DatosSinMVVMTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+
+        val db = Room.databaseBuilder(
+            applicationContext,
+            UserDatabase::class.java,
+            "user-db"
+        ).build()
+
+        // INSERTAR
+        GlobalScope.launch {
+            db.userDao().insert(User(firstName = "Janely", lastName = "Apaza"))
+        }
+
+        // LISTAR
+        GlobalScope.launch {
+            val lista = db.userDao().getAll()
+            lista.forEach {
+                println(it.firstName)
             }
         }
-    }
-}
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+        // ELIMINAR
+        GlobalScope.launch {
+            db.userDao().deleteLast()
+        }
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    DatosSinMVVMTheme {
-        Greeting("Android")
+        setContent {
+            // UI vacía por ahora
+        }
     }
 }

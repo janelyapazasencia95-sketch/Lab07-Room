@@ -28,4 +28,8 @@ androidx-compose-material3 = { group = "androidx.compose.material3", name = "mat
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+<<<<<<< HEAD
 
+=======
+ksp = { id = "com.google.devtools.ksp", version = "1.9.24-1.0.20" }
+>>>>>>> 9715c6ddecaf9660714f50ba64af9cd4bd55eea9
